@@ -10,9 +10,6 @@
   <meta name="keywords" content="Aara Solutions, Web Development, UI UX, Branding" />
   <meta name="author" content="Aara Solutions" />
 
-  <!-- Bootstrap -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-
   <!-- Google Font -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="logo.png" type="image/png" sizes="any">
@@ -34,15 +31,45 @@
       font-family: 'Inter', sans-serif;
     }
 
+    .text-center {
+      text-align: center;
+    }
+
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-3 { margin-top: 1rem; }
+    .mt-4 { margin-top: 1.5rem; }
+    .mb-3 { margin-bottom: 1rem; }
+
     body {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1rem, 3vw, 3rem);
       background: linear-gradient(120deg, var(--base), var(--secondary), var(--base));
       background-size: 200% 200%;
       animation: bgMove 18s ease infinite;
       color: var(--text);
       min-height: 100vh;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
       position: relative;
       perspective: 1000px;
+      text-rendering: optimizeLegibility;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: -25% -10%;
+      background: radial-gradient(circle at 20% 20%, rgba(120,5,4,0.3), transparent 55%),
+                  radial-gradient(circle at 80% 30%, rgba(255,190,84,0.25), transparent 45%),
+                  radial-gradient(circle at 60% 80%, rgba(213,191,170,0.3), transparent 60%);
+      opacity: 0.65;
+      filter: blur(80px) saturate(120%);
+      animation: auroraShift 26s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
     }
 
     body::after {
@@ -60,6 +87,12 @@
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
       100% { background-position: 0% 50%; }
+    }
+
+    @keyframes auroraShift {
+      0% { transform: translate3d(-2%, -1%, 0) scale(1); opacity: 0.55; }
+      50% { transform: translate3d(3%, -4%, 0) scale(1.05); opacity: 0.7; }
+      100% { transform: translate3d(-3%, 3%, 0) scale(1.02); opacity: 0.6; }
     }
 
     /* Floating blobs */
@@ -182,10 +215,12 @@
       position: relative;
       z-index: 2;
       max-width: 720px;
+      width: min(720px, 100%);
       background: rgba(255,255,255,0.65);
       backdrop-filter: blur(14px);
       border-radius: 24px;
       padding: 3rem;
+      margin: 1rem;
       box-shadow: 
         0 30px 80px rgba(0,0,0,0.15),
         inset 0 1px 0 rgba(255,255,255,0.5);
@@ -469,6 +504,9 @@
       position: relative;
       overflow: hidden;
       transform-style: preserve-3d;
+      width: 100%;
+      min-height: 56px;
+      box-sizing: border-box;
     }
 
     .btn-main {
@@ -550,11 +588,12 @@
     }
 
     .contact-actions {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 1rem;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-top: 2.25rem;
+      width: 100%;
+      max-width: 560px;
+      margin: 2.25rem auto 0;
     }
 
     .social-links {
@@ -686,27 +725,83 @@
       }
     }
 
-    @media (max-width: 576px) {
+    @media (max-width: 992px) {
+      body {
+        align-items: flex-start;
+        padding-top: clamp(2rem, 6vw, 4rem);
+      }
       .card-wrapper {
-        padding: 2rem;
-        margin: 1rem;
+        padding: 2.75rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 1.5rem;
+      }
+      .card-wrapper {
+        padding: 2.25rem;
+      }
+      .services {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+      .services span {
+        flex: 1 1 calc(50% - 12px);
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 576px) {
+      body {
+        padding: 1.25rem;
+      }
+      .card-wrapper {
+        padding: 1.9rem;
+        border-radius: 20px;
       }
       .brand {
-        font-size: 2rem;
+        font-size: 1.9rem;
+      }
+      .tagline {
+        font-size: 1rem;
+      }
+      .services span {
+        flex: 1 1 100%;
       }
       .contact-actions {
-        flex-direction: column;
-        align-items: center;
+        grid-template-columns: 1fr;
       }
-      .contact-actions a {
-        width: 100%;
-        max-width: 280px;
+    }
+
+    @media (max-width: 420px) {
+      .card-wrapper {
+        padding: 1.6rem;
+      }
+      .badge-soon {
+        font-size: 0.78rem;
+      }
+      .services span {
+        font-size: 0.85rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      body {
+        animation: none;
       }
     }
   </style>
 </head>
 
-<body class="d-flex align-items-center justify-content-center">
+<body>
 
   <!-- Floating elements -->
   <div class="blob one"></div>
@@ -813,26 +908,63 @@
     yearEl.textContent = new Date().getFullYear();
 
     const root = document.documentElement;
-    window.addEventListener("pointermove", (event) => {
+    const card = document.querySelector('.card-wrapper');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let tiltActive = false;
+
+    const handlePointerMove = (event) => {
       const x = (event.clientX / window.innerWidth) * 100;
       const y = (event.clientY / window.innerHeight) * 100;
       root.style.setProperty("--mouse-x", `${x}%`);
       root.style.setProperty("--mouse-y", `${y}%`);
-      
-      // Enhanced 3D tilt effect for card
-      const card = document.querySelector('.card-wrapper');
+
+      if (!card) return;
       const centerX = window.innerWidth / 2;
       const centerY = window.innerHeight / 2;
       const rotateX = (event.clientY - centerY) / 25;
       const rotateY = (centerX - event.clientX) / 25;
-      
       card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-    });
+    };
 
-    window.addEventListener("mouseleave", () => {
-      const card = document.querySelector('.card-wrapper');
+    const resetTilt = () => {
+      if (!card) return;
       card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
-    });
+    };
+
+    const attachTiltListeners = () => {
+      if (tiltActive || !card) return;
+      window.addEventListener('pointermove', handlePointerMove);
+      window.addEventListener('mouseleave', resetTilt);
+      tiltActive = true;
+    };
+
+    const detachTiltListeners = () => {
+      if (!tiltActive) return;
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('mouseleave', resetTilt);
+      tiltActive = false;
+      resetTilt();
+    };
+
+    if (!prefersReducedMotion.matches) {
+      attachTiltListeners();
+    } else {
+      resetTilt();
+    }
+
+    const handleMotionPreferenceChange = (event) => {
+      if (event.matches) {
+        detachTiltListeners();
+      } else {
+        attachTiltListeners();
+      }
+    };
+
+    if (prefersReducedMotion.addEventListener) {
+      prefersReducedMotion.addEventListener('change', handleMotionPreferenceChange);
+    } else if (prefersReducedMotion.addListener) {
+      prefersReducedMotion.addListener(handleMotionPreferenceChange);
+    }
   </script>
 
 </body>
