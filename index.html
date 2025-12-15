@@ -42,6 +42,7 @@
       min-height: 100vh;
       overflow: hidden;
       position: relative;
+      perspective: 1000px;
     }
 
     body::after {
@@ -176,6 +177,7 @@
       100% { transform: translate3d(-30px, 50px, 0) scale(0.6); opacity: 0; }
     }
 
+    /* ENHANCED: Card with 3D floating effect */
     .card-wrapper {
       position: relative;
       z-index: 2;
@@ -184,10 +186,14 @@
       backdrop-filter: blur(14px);
       border-radius: 24px;
       padding: 3rem;
-      box-shadow: 0 30px 80px rgba(0,0,0,0.15);
-      animation: reveal 1s ease forwards;
+      box-shadow: 
+        0 30px 80px rgba(0,0,0,0.15),
+        inset 0 1px 0 rgba(255,255,255,0.5);
+      animation: reveal 1s ease forwards, float3D 8s ease-in-out infinite 1s;
       opacity: 0;
       transform: translateY(20px);
+      transform-style: preserve-3d;
+      will-change: transform;
     }
 
     @keyframes reveal {
@@ -197,12 +203,93 @@
       }
     }
 
+    @keyframes float3D {
+      0%, 100% {
+        transform: 
+          translateY(0px) 
+          rotateX(0deg) 
+          rotateY(0deg);
+        box-shadow: 
+          0 30px 80px rgba(0,0,0,0.15),
+          inset 0 1px 0 rgba(255,255,255,0.5);
+      }
+      33% {
+        transform: 
+          translateY(-15px) 
+          rotateX(1deg) 
+          rotateY(1deg);
+        box-shadow: 
+          0 40px 100px rgba(120,5,4,0.25),
+          inset 0 1px 0 rgba(255,255,255,0.5);
+      }
+      66% {
+        transform: 
+          translateY(-8px) 
+          rotateX(-0.5deg) 
+          rotateY(-0.5deg);
+        box-shadow: 
+          0 35px 90px rgba(255,190,84,0.2),
+          inset 0 1px 0 rgba(255,255,255,0.5);
+      }
+    }
+
+    /* ENHANCED: Animated gradient text for brand name */
     .brand {
       font-weight: 700;
       font-size: 2.4rem;
-      color: var(--primary);
+      background: linear-gradient(
+        90deg,
+        var(--primary) 0%,
+        #a83232 25%,
+        var(--primary) 50%,
+        #a83232 75%,
+        var(--primary) 100%
+      );
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradientText 3s ease-in-out infinite;
+      position: relative;
+      display: inline-block;
+      margin-bottom: 0.5rem;
     }
 
+    .brand::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0.7;
+      animation: linePulse 2s ease-in-out infinite;
+    }
+
+    @keyframes gradientText {
+      0%, 100% {
+        background-position: 0% center;
+        filter: drop-shadow(0 4px 8px rgba(120,5,4,0.15));
+      }
+      50% {
+        background-position: 100% center;
+        filter: drop-shadow(0 6px 12px rgba(120,5,4,0.25));
+      }
+    }
+
+    @keyframes linePulse {
+      0%, 100% {
+        opacity: 0.5;
+        transform: scaleX(0.8);
+      }
+      50% {
+        opacity: 0.8;
+        transform: scaleX(1);
+      }
+    }
+
+    /* ENHANCED: Logo with enhanced animation */
     .logo-holder {
       width: 118px;
       height: 118px;
@@ -212,10 +299,161 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+      box-shadow: 
+        0 12px 40px rgba(0,0,0,0.18),
+        inset 0 -2px 0 rgba(255,255,255,0.5),
+        inset 0 2px 0 rgba(255,255,255,0.8);
       padding: 14px;
+      animation: logoReveal 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+                 logoFloat 6s ease-in-out infinite 1.5s;
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
     }
 
+    @keyframes logoReveal {
+      0% {
+        transform: scale(0) rotateX(-90deg);
+        opacity: 0;
+      }
+      70% {
+        transform: scale(1.1) rotateX(10deg);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1) rotateX(0deg);
+        opacity: 1;
+      }
+    }
+
+    @keyframes logoFloat {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-10px) rotate(2deg);
+      }
+    }
+
+    .logo-holder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+      animation: shine 3s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    @keyframes shine {
+      0%, 100% {
+        transform: translateX(-100%) translateY(-100%) rotate(45deg);
+      }
+      50% {
+        transform: translateX(100%) translateY(100%) rotate(45deg);
+      }
+    }
+
+    .logo-holder img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.15));
+      animation: logoPulse 4s ease-in-out infinite;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes logoPulse {
+      0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 8px 16px rgba(0,0,0,0.15));
+      }
+      50% {
+        transform: scale(1.05);
+        filter: drop-shadow(0 12px 24px rgba(120, 5, 4, 0.25));
+      }
+    }
+
+    /* ENHANCED: Services badges with wave animation */
+    .services {
+      position: relative;
+      padding: 1rem 0;
+    }
+
+    .services span {
+      background: rgba(0,0,0,0.05);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      margin: 6px;
+      display: inline-block;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+      border: 1px solid transparent;
+      animation: badgeEntrance 0.8s ease-out forwards;
+      animation-delay: calc(var(--i) * 0.1s);
+      opacity: 0;
+    }
+
+    .services span:nth-child(1) { --i: 1; }
+    .services span:nth-child(2) { --i: 2; }
+    .services span:nth-child(3) { --i: 3; }
+    .services span:nth-child(4) { --i: 4; }
+
+    @keyframes badgeEntrance {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.8);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .services span::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 70%);
+      transform: translate(-50%, -50%);
+      transition: width 0.4s, height 0.4s;
+    }
+
+    .services span:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 
+        0 10px 20px rgba(120,5,4,0.2),
+        0 0 0 2px rgba(255,255,255,0.3);
+      border-color: rgba(255,255,255,0.5);
+    }
+
+    .services span:hover::before {
+      width: 100px;
+      height: 100px;
+      animation: ripple 0.6s ease-out;
+    }
+
+    @keyframes ripple {
+      0% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(2);
+      }
+    }
+
+    /* Buttons and other elements remain the same but enhanced with 3D effects */
     .btn-main,
     .btn-ghost,
     .btn-whatsapp {
@@ -227,7 +465,27 @@
       padding: 12px 22px;
       font-weight: 600;
       text-decoration: none;
-      transition: all 0.3s ease;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+    }
+
+    .btn-main {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 
+        0 10px 24px rgba(120,5,4,0.25),
+        inset 0 1px 0 rgba(255,255,255,0.3);
+      border: none;
+    }
+
+    .btn-main:hover {
+      transform: translateY(-3px) translateZ(10px);
+      box-shadow: 
+        0 15px 30px rgba(120,5,4,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.4);
+      color: #fff;
     }
 
     .btn-ghost {
@@ -238,26 +496,57 @@
 
     .btn-ghost:hover {
       border-color: var(--primary);
+      background: rgba(120,5,4,0.05);
       color: var(--primary);
-      transform: translateY(-2px);
+      transform: translateY(-2px) translateZ(10px);
       box-shadow: 0 8px 24px rgba(120,5,4,0.15);
     }
 
     .btn-whatsapp {
       background: var(--whatsapp);
       color: #fff;
-      box-shadow: 0 10px 24px rgba(31,175,56,0.28);
+      box-shadow: 
+        0 10px 24px rgba(31,175,56,0.28),
+        inset 0 1px 0 rgba(255,255,255,0.3);
     }
 
     .btn-whatsapp:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(31,175,56,0.35);
+      transform: translateY(-2px) translateZ(10px);
+      box-shadow: 
+        0 14px 30px rgba(31,175,56,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.4);
       color: #fff;
+    }
+
+    .btn-main::before,
+    .btn-ghost::before,
+    .btn-whatsapp::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .btn-main:hover::before,
+    .btn-ghost:hover::before,
+    .btn-whatsapp:hover::before {
+      left: 100%;
     }
 
     .btn-icon svg {
       width: 18px;
       height: 18px;
+      transition: transform 0.3s ease;
+    }
+
+    .btn-main:hover .btn-icon svg,
+    .btn-ghost:hover .btn-icon svg,
+    .btn-whatsapp:hover .btn-icon svg {
+      transform: translateX(3px);
     }
 
     .contact-actions {
@@ -285,11 +574,22 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      color: var(--primary);
+      transform: translateY(-2px);
     }
 
     .social-links a svg {
       width: 20px;
       height: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    .social-links a:hover svg {
+      transform: scale(1.2);
     }
 
     .social-links a::after {
@@ -309,16 +609,18 @@
       transform: scaleX(1);
     }
 
-    .logo-holder img {
-      width: 100%;
-      height: auto;
-      object-fit: contain;
-      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.15));
-    }
-
     .tagline {
       font-size: 1.1rem;
       color: #555;
+      animation: fadeInUp 1s ease 0.5s forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .badge-soon {
@@ -326,44 +628,79 @@
       color: #000;
       font-weight: 600;
       border-radius: 999px;
-      padding: 6px 14px;
+      padding: 8px 16px;
       font-size: 0.85rem;
       display: inline-block;
+      animation: pulse 2s infinite, badgeFloat 4s ease-in-out infinite;
+      box-shadow: 0 4px 12px rgba(255,190,84,0.3);
+      position: relative;
+      overflow: hidden;
     }
 
-    .services span {
-      background: rgba(0,0,0,0.05);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 0.9rem;
-      margin: 4px;
-      display: inline-block;
+    .badge-soon::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+      animation: badgeShine 3s ease-in-out infinite;
     }
 
-    .btn-main {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 10px 24px rgba(120,5,4,0.25);
+    @keyframes badgeFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
     }
 
-    .btn-main:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 30px rgba(120,5,4,0.35);
-      color: #fff;
+    @keyframes badgeShine {
+      0%, 100% {
+        transform: translateX(-100%) translateY(-100%) rotate(45deg);
+      }
+      50% {
+        transform: translateX(100%) translateY(100%) rotate(45deg);
+      }
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; box-shadow: 0 4px 12px rgba(255,190,84,0.3); }
+      50% { opacity: 0.9; box-shadow: 0 6px 16px rgba(255,190,84,0.4); }
+      100% { opacity: 1; box-shadow: 0 4px 12px rgba(255,190,84,0.3); }
     }
 
     footer {
       font-size: 0.85rem;
       color: #666;
       margin-top: 2rem;
+      opacity: 0;
+      animation: fadeIn 1s ease 1s forwards;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
     }
 
     @media (max-width: 576px) {
       .card-wrapper {
         padding: 2rem;
+        margin: 1rem;
       }
       .brand {
         font-size: 2rem;
+      }
+      .contact-actions {
+        flex-direction: column;
+        align-items: center;
+      }
+      .contact-actions a {
+        width: 100%;
+        max-width: 280px;
       }
     }
   </style>
@@ -402,9 +739,9 @@
       Designing digital experiences. Launching soon.
     </p>
 
-    <p class="mt-4">
+    <p class="mt-4" style="animation: fadeInUp 1s ease 0.7s forwards; opacity: 0;">
       Our portfolio website is currently under development.<br>
-      We’re crafting a clean, modern, and professional experience.
+      We're crafting a clean, modern, and professional experience.
     </p>
 
     <div class="services mt-4">
@@ -481,6 +818,20 @@
       const y = (event.clientY / window.innerHeight) * 100;
       root.style.setProperty("--mouse-x", `${x}%`);
       root.style.setProperty("--mouse-y", `${y}%`);
+      
+      // Enhanced 3D tilt effect for card
+      const card = document.querySelector('.card-wrapper');
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight / 2;
+      const rotateX = (event.clientY - centerY) / 25;
+      const rotateY = (centerX - event.clientX) / 25;
+      
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+
+    window.addEventListener("mouseleave", () => {
+      const card = document.querySelector('.card-wrapper');
+      card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
     });
   </script>
 
